@@ -44,6 +44,7 @@ python -m rl.watch                       open that window again at any time
 python -m rl.evaluate                    score the network without search
 python -m rl.search                      score it with beam search
 python -m rl.look_inside                 see what the network's filters learned
+python -m rl.tune                        tune the training settings with a genetic algorithm
 python -m pytest                         run the tests
 ```
 
@@ -179,6 +180,8 @@ rl/                learning; see rl/README.md
   live.py          saved networks
   look_inside.py   experiments on what the filters learned
   brain_page.py    draws the page that shows them
+  tune.py          a genetic algorithm that tunes the training settings
+configs/tuning/    settings for rl.tune
 docs/              pictures and pages
   make_diagrams.py   redraws the animated diagrams
   diagram_data.json  the real examples they show
@@ -187,11 +190,12 @@ docs/              pictures and pages
   PLAN.md            the plan, and what has been done
 tests/             run with python -m pytest; GitHub also runs them on every push
 models/            saved networks (created by training, not in git)
+results/           what rl.tune tried and how each one scored (not in git)
 ```
 
 ### What depends on what
 
-![Six programs on the left light up in turn, with the files each one needs. All of them use rules.py.](docs/diagrams/dependencies.svg)
+![Seven programs on the left light up in turn, with the files each one needs. All of them use rules.py.](docs/diagrams/dependencies.svg)
 
 `rules.py` imports nothing from the rest of the project.
 

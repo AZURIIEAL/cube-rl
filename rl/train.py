@@ -6,6 +6,7 @@
     python -m rl.watch                      open that window later, or again after closing it
     python -m rl.train --resume --steps 20000     continue a run
     python -m rl.train --run long --max-turns 10 --minutes 60     train for a set time
+    python -m rl.train --run longer --from long --max-turns 26    a new run that starts from another one's network
 
 Press Ctrl+C to stop; progress is saved.
 """
@@ -47,17 +48,21 @@ class Trainer:
         self.step, self.trained_for, self.trained_cubes = 0, 0.0, 0
         self.loss, self.exam, self.history = None, [], []  # history: [step, loss, average share solved]
         if args.resume:
-            self._load()
+            self._load(read(folder(run) / "latest.pt"))
+        elif args.start_from:
+            self._load(read(folder(args.start_from) / "latest.pt"), progress=False)
         # Targets come from an older copy, so the network isn't chasing its own changing answers
         self.older = copy.deepcopy(self.network).requires_grad_(False)
         self.cubes = Cubes(device, args.seed + self.step)
 
-    def _load(self):
-        saved = read(folder(self.run) / "latest.pt")
+    def _load(self, saved, progress=True):
+        """Take over a saved network, and also its progress if this is the same run."""
         self.network.load_state_dict(saved["weights"])
         self.optimizer.load_state_dict(saved["optimizer"])
         for group in self.optimizer.param_groups:
             group["lr"] = self.args.lr
+        if not progress:
+            return
         stats = saved["stats"]
         self.step, self.trained_for, self.trained_cubes = stats["step"], stats["seconds"], stats["cubes"]
         self.history = stats["history"]
@@ -91,6 +96,13 @@ class Trainer:
             self.older.load_state_dict(self.network.state_dict())
         return loss.detach()
 
+    def practise(self):
+        """Ten training steps, timed."""
+        started = time.monotonic()
+        losses = [self.learn() for _ in range(10)]
+        self.loss = torch.stack(losses).mean().item()   # waits for the GPU, so the timing is right
+        self.trained_for += time.monotonic() - started  # tests and saves aren't counted
+
     def check(self):
         """Test the network, and print how it's doing."""
         self.exam = exam(self.network, self.args.max_turns, 200, self.device)
@@ -108,10 +120,7 @@ class Trainer:
     def train(self):
         last_snapshot, last_save = -math.inf, time.monotonic()
         while not self.done():
-            started = time.monotonic()
-            losses = [self.learn() for _ in range(10)]
-            self.loss = torch.stack(losses).mean().item()   # waits for the GPU, so the timing is right
-            self.trained_for += time.monotonic() - started  # tests and saves aren't counted
+            self.practise()
             if not math.isfinite(self.loss):
                 raise SystemExit("The loss is no longer a number. Try a lower --lr.")
             if self.step % self.args.check_every == 0 or self.done():
@@ -135,6 +144,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--net", choices=list(NETWORKS), help="default: circles")
     parser.add_argument("--run", help="name for this run (default: the network's name)")
+    parser.add_argument("--from", dest="start_from", metavar="RUN", help="start a new run from this run's network")
     parser.add_argument("--max-turns", type=int, help="longest training scramble (default 5)")
     parser.add_argument("--steps", type=int, default=5000, help="total steps to reach")
     parser.add_argument("--minutes", type=float, help="train for this long instead of counting steps")
@@ -159,6 +169,13 @@ def main():
         parser.error(f"nothing saved for run '{run}'")
     if saved and args.net and args.net != saved["net"]:
         parser.error(f"run '{run}' uses the {saved['net']} network")
+    if args.start_from:
+        start = read(folder(args.start_from) / "latest.pt")
+        if args.resume or not start:
+            parser.error("--from needs a saved run, and can't be combined with --resume")
+        if args.net and args.net != start["net"]:
+            parser.error(f"run '{args.start_from}' uses the {start['net']} network")
+        args.net = start["net"]
     args.net = saved["net"] if saved else args.net or "circles"
     args.max_turns = args.max_turns or (saved["stats"]["max_turns"] if saved else 5)
 

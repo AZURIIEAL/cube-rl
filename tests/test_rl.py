@@ -13,6 +13,7 @@ from torch.nn import functional as F
 import rl.live
 import rl.search
 import rl.train
+import rl.tune
 from game.play import THINKING
 from game.rules import ACTIONS, CIRCLE_DOTS, CubeGame
 from rl.env import Cubes, relative
@@ -21,6 +22,7 @@ from rl.look_inside import PLACES, hear, read_weights
 from rl.network import NETWORKS, CircleBlock, CircleCNN, build, score
 from rl.search import beam_search
 from rl.train import targets
+from rl.tune import GeneticAlgorithm, Study
 
 
 class Oracle(torch.nn.Module):
@@ -214,3 +216,31 @@ def test_read_weights_matches_the_network():
         for side, (_, before, after) in enumerate(options):
             total = places[:, dot, side] + sum(colours[:, slot, game.state[at]] for slot, at in enumerate((before, dot, after)))
             assert torch.allclose(torch.tensor(total).relu(), heard[0][0, dot, side], atol=1e-4)
+
+
+def test_genetic_algorithm_carries_on_where_it_stopped(models, monkeypatch, tmp_path):
+    train(monkeypatch, "--steps", "10", "--max-turns", "2")
+    config = {"start_from": "t", "net": "mlp", "population": 4, "generations": 2, "minutes": 0.001, "elites": 1, "tournament": 2,
+              "mutation": 0.3, "seed": 0, "cubes": 2, "width": 5, "batch": 16,
+              "settings": {"lr": 5e-4, "max_turns": 5, "sync_every": 200},
+              "ranges": {"lr": [1e-5, 1e-3], "max_turns": [2, 8], "sync_every": [50, 400]}}
+    best = GeneticAlgorithm(config, Study(tmp_path / "study", config)).run()
+    again = Study(tmp_path / "study", config)
+    assert len(again.records) == 4 + 3                  # one elite isn't trained twice
+    for record in again.records.values():
+        assert all(low <= record["settings"][name] <= high for name, (low, high) in config["ranges"].items())
+    monkeypatch.setattr(rl.tune, "train", None)         # nothing is left to train
+    assert GeneticAlgorithm(config, again).run() == best
+    with pytest.raises(SystemExit):
+        Study(tmp_path / "study", {**config, "seed": 1})
+
+
+def test_a_new_run_can_start_from_another(models, monkeypatch):
+    train(monkeypatch, "--steps", "10", "--max-turns", "2")
+    monkeypatch.setattr(sys, "argv", ["train", "--run", "u", "--from", "t", "--steps", "10", "--batch", "32",
+                                      "--check-every", "10", "--max-turns", "3", "--lr", "1e-12"])
+    rl.train.main()
+    (old, _), (new, saved) = rl.live.load_network("t"), rl.live.load_network("u")
+    assert saved["net"] == "mlp" and saved["stats"]["step"] == 10 and saved["stats"]["max_turns"] == 3
+    states = Cubes("cpu", 1).scrambled(torch.full((8,), 5))
+    assert torch.allclose(score(old, states), score(new, states), atol=1e-3)
