@@ -122,7 +122,7 @@ Nobody chose these numbers. This filter, number 61, taught itself to look for a 
 
 ## Looking inside the network
 
-**[Open the page](docs/look_inside.html)** in a browser. It looks inside the trained network with five simple experiments, and explains each one for someone new to neural networks:
+**[Open the page](https://azuriieal.github.io/cube-rl/look_inside.html)**. It looks inside the trained network with five simple experiments, and explains each one for someone new to neural networks:
 
 1. **Read the weights**: which colours each of the 64 filters likes, with one filter's sum worked out by hand.
 2. **Activation maps**: shows where each filter fires on a real cube.
@@ -132,7 +132,7 @@ Nobody chose these numbers. This filter, number 61, taught itself to look for a 
 
 Switching off any one filter cost at most 0.7 percentage points, and a whole block about 5 to 10. With all four blocks silent, it solved under 1% instead of 79%. So what it knows is spread across many filters, but it does depend on the circles.
 
-[docs/index.html](docs/index.html) is a front page for the project that links to it. To redraw the page from your own trained network:
+The page is [docs/look_inside.html](docs/look_inside.html), published with GitHub Pages from the `docs/` folder, along with a [front page](https://azuriieal.github.io/cube-rl/). To redraw the page from your own trained network:
 
 ```
 python -m rl.look_inside --out docs/look_inside.html
