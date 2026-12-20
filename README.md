@@ -1,0 +1,221 @@
+# cube-rl
+
+[![Tests](https://github.com/AZURIIEAL/cube-rl/actions/workflows/tests.yml/badge.svg)](https://github.com/AZURIIEAL/cube-rl/actions/workflows/tests.yml)
+
+Training a neural network to solve a Rubik's cube with reinforcement learning. The cube is shown two ways at once: as nine flat circles and as a 3D cube. Turn either one and the other follows. The network is a CNN whose filters slide round the circles, written in PyTorch, and the game is written in Python with pygame.
+
+![The trained network solving a scrambled cube in 21 turns. The coloured dots slide round the circles while the 3D cube makes the same turns.](docs/diagrams/hero.svg)
+
+The circle design comes from [RubiksCubeControlWpf](https://github.com/AdamWhiteHat/RubiksCubeControlWpf) by AdamWhiteHat. This is a new version in Python.
+
+## Results
+
+Fully scrambled cubes, solved with beam search that keeps 2,000 positions open. In each row, both networks got the same 100 cubes:
+
+| Random turns | Circle CNN (main) | Average solution | MLP (baseline) | Average solution |
+|---|---|---|---|---|
+| 25 | **100 of 100** | 25.4 turns | 98 of 100 | 26.5 turns |
+| 50 | **100 of 100** | 26.0 turns | 99 of 100 | 27.1 turns |
+| 100 | **100 of 100** | 26.1 turns | 99 of 100 | 27.4 turns |
+| 1,000 | **100 of 100** | 26.1 turns | 99 of 100 | 27.3 turns |
+
+Each network trained for one hour on an RTX 3050, only on scrambles of up to 10 turns. The CNN thinks for about 3 seconds per cube and the MLP for about half a second. More shuffling doesn't make a cube harder after a while, because any cube can be solved in 26 quarter turns or fewer. See [Circle CNN or MLP?](#circle-cnn-or-mlp) for the full comparison. The trained networks aren't in the repo, since `models/` is excluded.
+
+## Setup
+
+Needs Python 3.13. These commands are for Windows PowerShell, and install the PyTorch build for NVIDIA GPUs.
+
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## Commands
+
+```
+python -m game.play                      play it yourself
+python -m game.play --player ai          watch the trained network solve a cube
+python -m game.play --player undo        watch a bot take the scramble back
+python -m rl.train --run ten-circles --max-turns 10 --minutes 60     train the main network
+python -m rl.train --run ten-circles --resume --minutes 90           continue it to 90 minutes in total
+python -m rl.train --watch               a short run, with a window showing 100 cubes being solved
+python -m rl.watch                       open that window again at any time
+python -m rl.evaluate                    score the network without search
+python -m rl.search                      score it with beam search
+python -m rl.look_inside                 see what the network's filters learned
+python -m pytest                         run the tests
+```
+
+`--player ai` and the last four `rl` commands use the run called `ten-circles`. Add `--run name` to use another one. The game's controls are in [game/README.md](game/README.md), and every training option is in [rl/README.md](rl/README.md).
+
+## How the network learns
+
+| | |
+|---|---|
+| Sees | The colours of the 54 dots |
+| Does | Turns one of six circles, clockwise or anticlockwise: 12 possible turns |
+| Learns | To guess how many turns a cube is from solved |
+| Network | Four circle blocks of 64 filters and two fully connected layers, about 1.9 million weights |
+
+Nobody shows it how to solve a cube. It's told only that a solved cube is 0 turns away, and works out the rest.
+
+### How it picks a turn
+
+It tries all 12 turns in its head, guesses how far each result is from solved, and takes the lowest.
+
+![The cube is copied 12 times with one turn made on each. The network gives each copy a guess, and the lowest one is chosen.](docs/diagrams/decision.svg)
+
+### How it teaches itself
+
+A cube must be one turn further from solved than the best cube it can reach. So the network looks one turn ahead and uses its own guesses there to correct its guess now. This is called value iteration.
+
+![Three steps: guess how far a cube is from solved, score the 12 cubes one turn ahead, then move the guess towards the best of those plus 1.](docs/diagrams/learning.svg)
+
+At first only the cubes next to the solved one get a sensible target. Those guesses become right, then the cubes two turns away can learn from them, and so on outwards:
+
+![Bars for scrambles of 1 to 10 turns growing during an hour of training. Short scrambles reach 100% first. At the end, 8 turns reaches 88%, 9 turns 70% and 10 turns 47%.](docs/diagrams/progress.svg)
+
+### How it solves a full scramble
+
+Taking the single best turn works for short scrambles, but one wrong guess is enough to get lost. **Beam search** keeps the 2,000 most promising positions at every turn and drops the rest, until one of them can be solved.
+
+![A chart of one real search over 21 turns. The path that solves the cube starts near the top of the beam, falls to place 1,627 at turn 6 and 1,328 at turn 14, then climbs to first place.](docs/diagrams/search.svg)
+
+In this search the path that solved the cube was once ranked 1,627th. With only the favourite kept, it would have been thrown away at the first turn.
+
+## Workflow
+
+### From training to a solved cube
+
+![rl.train writes latest.pt and live.pt. rl.evaluate, rl.search, game.play and rl.look_inside read latest.pt, and rl.watch reads live.pt.](docs/diagrams/pipeline.svg)
+
+Dashed yellow boxes are files. Pressing Ctrl+C during training saves both before exiting.
+
+### The training loop
+
+One step trains on 2,048 cubes, so the hour-long run took 17,430 steps and about 36 million cubes.
+
+![Each step scrambles cubes, looks one turn ahead, sets targets with an older copy of the network, and learns. The older copy is refreshed every 200 steps.](docs/diagrams/training-loop.svg)
+
+The targets come from an older copy so that the network isn't chasing its own changing answers.
+
+### Watching it learn
+
+With `--watch`, training opens a window that shows 100 cubes being solved by the newest network. It's a separate program that shares one file with training, so a slow or closed window doesn't hold training up.
+
+![The training program writes live.pt. The window program checks it every second and solves cubes with the newest network.](docs/diagrams/watching.svg)
+
+## The network
+
+![54 colours pass through four circle blocks and a fully connected layer, and come out as one number. Inside a block: slide, merge and add.](docs/diagrams/network.svg)
+
+Each dot is one sticker, and every dot sits on two circles. A turn slides dots along a circle, so dots that are neighbours on a circle belong together. That's why the filters slide round the circles and not over a flat picture of the cube.
+
+### What a circle filter does
+
+A filter looks at three neighbouring dots on a circle. It has a number for each colour in each of the three slots: above 0 means it likes that colour there, below 0 means it doesn't. At each dot it adds up the numbers for the colours it finds, plus one for the place, and turns negative results into 0.
+
+![A three-dot window steps round a circle of 12 dots. At each step, three numbers from the filter's table are added up and the result fills in one dot of the output.](docs/diagrams/conv.svg)
+
+Nobody chose these numbers. This filter, number 61, taught itself to look for a run of green.
+
+## Looking inside the network
+
+**[Open the page](docs/look_inside.html)** in a browser. It looks inside the trained network with five simple experiments, and explains each one for someone new to neural networks:
+
+1. **Read the weights**: which colours each of the 64 filters likes, with one filter's sum worked out by hand.
+2. **Activation maps**: shows where each filter fires on a real cube.
+3. **What excites each filter**: from 20,000 cubes, the ones where each filter fires hardest.
+4. **Switch it off**: silences filters and counts the cubes the network no longer solves.
+5. **Are its guesses any good?** Checks them against the true distance of all 105,046 cubes within 5 turns of solved.
+
+Switching off any one filter cost at most 0.7 percentage points, and a whole block about 5 to 10. With all four blocks silent, it solved under 1% instead of 79%. So what it knows is spread across many filters, but it does depend on the circles.
+
+[docs/index.html](docs/index.html) is a front page for the project that links to it. To redraw the page from your own trained network:
+
+```
+python -m rl.look_inside --out docs/look_inside.html
+```
+
+The first run takes about 3 minutes on an RTX 3050. The results are saved in `models/`, so later runs redraw the page in seconds.
+
+## Circle CNN or MLP?
+
+The baseline is an MLP: plain fully connected layers that know nothing about circles. Both trained for one hour on the same GPU:
+
+| | Circle CNN | MLP |
+|---|---|---|
+| Weights | 1.9 million | 3.8 million |
+| Cubes trained on | 36 million | 215 million |
+| Solves 8-turn scrambles, no search | 84.2% | **90.8%** |
+| Solves 10-turn scrambles, no search | 46.8% | **54.2%** |
+| Solves full scrambles, with search | **400 of 400** | 395 of 400 |
+| Average solution, 1,000-turn scrambles | **26.1 turns** | 27.3 turns |
+| Thinking time per cube, with search | 3.1 s | **0.55 s** |
+
+The CNN learns about as much from each cube with half the weights, and with the same search it finds shorter solutions. The MLP is much faster, so in an hour it sees six times more cubes, and it scores higher without search. It can also afford a wider search: with 10,000 positions it solved 100 of 100 cubes in 24.5 turns on average, taking 2.1 seconds each. That was on a different set of cubes.
+
+The CNN is the main network because its circles are what this project is about. These are single runs, so small differences may be luck.
+
+## Code structure
+
+```
+game/              the game; see game/README.md
+  rules.py         cube logic
+  view.py          the window
+  view_circles.py  the nine circles
+  view_cube.py     the 3D cube
+  view_grid.py     100 small cubes, for watching training
+  style.py         colours and sizes
+  play.py          play it or watch a bot
+rl/                learning; see rl/README.md
+  env.py           scrambles and turns thousands of cubes at once
+  network.py       the circle CNN and the MLP
+  train.py         trains a network
+  watch.py         shows 100 cubes being solved while it trains
+  evaluate.py      scores a network without search
+  search.py        beam search
+  live.py          saved networks
+  look_inside.py   experiments on what the filters learned
+  brain_page.py    draws the page that shows them
+docs/              pictures and pages
+  make_diagrams.py   redraws the animated diagrams
+  diagram_data.json  the real examples they show
+  look_inside.html   a guided look inside the trained network
+  index.html         front page
+  PLAN.md            the plan, and what has been done
+tests/             run with python -m pytest; GitHub also runs them on every push
+models/            saved networks (created by training, not in git)
+```
+
+### What depends on what
+
+![Six programs on the left light up in turn, with the files each one needs. All of them use rules.py.](docs/diagrams/dependencies.svg)
+
+`rules.py` imports nothing from the rest of the project.
+
+To redraw the diagrams, run `python docs/make_diagrams.py`. Add `--refresh` to collect new examples from your own trained network first.
+
+## Design principles
+
+| Principle | In this project | Why |
+|---|---|---|
+| One source of truth | Both views, training and scoring all use the turns in `rules.py` | The network trains on the same cube you watch |
+| One state, two views | The circles and the 3D cube draw the same 54 colours | They can't disagree |
+| Rules separate from graphics | `rules.py` doesn't know about pygame | Training runs fast, with no window |
+| Load only what's needed | `play.py` imports PyTorch only for the AI | Playing it yourself starts quickly |
+| Keep the window smooth | The AI searches in the background | You can look around while it thinks |
+| Safe saves | Networks are saved under a temporary name, then swapped in | A crash can't corrupt a saved network |
+| Fair scoring | Networks are scored on the same cubes, made from a fixed seed | Scores can be compared |
+
+### Design patterns
+
+| Pattern | Where | What it does |
+|---|---|---|
+| Model-View-Controller | `rules.py`, the views, `play.py` | Splits the game into logic, graphics and control |
+| Strategy | `make_player()` in `play.py` | Each bot is a function from game to turn, so they're interchangeable |
+| Strategy | `CirclesView` and `CubeView` | Both offer `draw`, `pick` and `drag`, so the controller treats them alike |
+| Registry | `NETWORKS` in `network.py` | Networks are picked by name with `--net` |
+
+[game/README.md](game/README.md) covers the game's own design in more detail, and [rl/README.md](rl/README.md) covers training.

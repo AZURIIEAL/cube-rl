@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cube-rl</title>
+<style>
+  body { background:#0d111c; color:#ecf1fa; font:16px/1.6 system-ui, sans-serif; margin:0; }
+  main { max-width:760px; margin:auto; padding:48px 24px 80px; }
+  h1 { font-size:34px; margin:0 0 6px; }
+  p { color:#c4cde0; }
+  .lead { color:#9aa7c2; font-size:18px; margin-top:0; }
+  img { width:100%; border-radius:10px; margin:20px 0; }
+  .links { display:grid; gap:12px; margin-top:24px; }
+  a.card { display:block; background:#151b2b; border-radius:10px; padding:16px 20px;
+           color:#ecf1fa; text-decoration:none; border-left:3px solid #ffcd60; }
+  a.card:hover { background:#1f283d; }
+  a.card.repo { border-color:#6ef5aa; }
+  a.card b { font-size:18px; }
+  a.card span { display:block; color:#9aa7c2; font-size:14px; margin-top:2px; }
+  h2 { font-size:22px; margin:36px 0 6px; }
+  b { color:#ecf1fa; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:15px; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid #1f283d; }
+  th { color:#9aa7c2; font-weight:500; }
+  tr.win td { color:#6ef5aa; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>cube-rl</h1>
+  <p class="lead">A neural network that taught itself to solve a Rubik's cube by turning circles.</p>
+  <img src="diagrams/hero.svg" alt="The trained network solving a scrambled cube in 21 turns, on the circles and in 3D.">
+  <p>On the left, the cube is drawn as nine circles. Each dot is a sticker, and each circle is a slice of the
+  cube. Turn a circle and its dots slide along it, while the 3D cube on the right makes the same turn.</p>
+
+  <h2>How it taught itself</h2>
+  <p>Nobody showed it how to solve a cube. It was told one thing: a solved cube is <b>0 turns away</b>. From
+  there, a cube next to a solved one must be 1 turn away, a cube next to that one must be 2, and so on. After an
+  hour of practice on 36 million cubes, it could guess how far most short scrambles are from solved.</p>
+  <img src="diagrams/progress.svg" alt="During an hour of training, short scrambles reach 100% solved first and longer ones follow.">
+
+  <h2>Solving a full scramble</h2>
+  <p>It only practised on scrambles of up to 10 turns. For a fully mixed cube its guesses are rough, so it keeps
+  the <b>2,000 most promising positions</b> open at every turn, until one of them gets home.</p>
+  <img src="diagrams/search.svg" alt="One real search. The path that solves the cube falls to place 1,627 at turn 6, then climbs back to first.">
+  <table>
+    <tr><th>Cubes shuffled 1,000 times</th><th>Solved</th><th>Average solution</th></tr>
+    <tr class="win"><td>Circle CNN: filters that slide round the circles</td><td>100 of 100</td><td>26.1 turns</td></tr>
+    <tr><td>MLP: a plain network that knows nothing about circles</td><td>99 of 100</td><td>27.3 turns</td></tr>
+  </table>
+
+  <div class="links">
+    <a class="card" href="look_inside.html">
+      <b>Inside the cube solver's brain &rarr;</b>
+      <span>Five simple experiments on what the trained network's filters learned, explained for beginners.</span>
+    </a>
+    <a class="card repo" href="https://github.com/AZURIIEAL/cube-rl">
+      <b>The code on GitHub &rarr;</b>
+      <span>The game, the training, and diagrams of how the network picks turns and teaches itself.</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
