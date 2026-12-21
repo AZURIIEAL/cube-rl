@@ -6,6 +6,8 @@ Training a neural network to solve a Rubik's cube with reinforcement learning. T
 
 ![The trained network solving a scrambled cube in 21 turns. The coloured dots slide round the circles while the 3D cube makes the same turns.](docs/diagrams/hero.svg)
 
+**[Try it in your browser](https://azuriieal.github.io/cube-rl/play.html)**: scramble the cube, press Start, and the network solves it.
+
 The circle design comes from [RubiksCubeControlWpf](https://github.com/AdamWhiteHat/RubiksCubeControlWpf) by AdamWhiteHat. This is a new version in Python.
 
 ## Results
@@ -60,6 +62,7 @@ python -m rl.evaluate                    score the network without search
 python -m rl.search                      score it with beam search
 python -m rl.look_inside                 see what the network's filters learned
 python -m rl.tune                        tune the training settings with a genetic algorithm
+python -m rl.export_web                  prepare the network for the web page (needs pip install onnx onnxscript)
 python -m pytest                         run the tests
 ```
 
@@ -76,6 +79,12 @@ python -m game.play --player ai --manual
 3. **Go again:** turn the solved cube to begin a new scramble.
 
 In a normal `--player ai` window, press `M` or click **Scramble by hand** to switch to this mode. `M` also switches back to automatic scrambles.
+
+### In the browser
+
+[The web page](https://azuriieal.github.io/cube-rl/play.html) runs the main network on the visitor's own computer, with ONNX Runtime Web. It uses the graphics card if the browser allows it (WebGPU), and the processor otherwise. It times the network when it loads, then picks how many positions to keep open (250 to 2,000) so that a full scramble takes about 10 seconds. With fewer positions, solutions are a few turns longer. If it finds nothing, it tries again with twice as many, up to 2,000, which takes longer.
+
+After training a new main network, run `python -m rl.export_web` to update the page. To try the page on your own computer, run `python -m http.server -d docs` and open http://localhost:8000/play.html.
 
 ## How the network learns
 
@@ -221,6 +230,7 @@ rl/                learning; see rl/README.md
   search.py        beam search
   live.py          saved networks
   look_inside.py   experiments on what the filters learned
+  export_web.py    prepares the network and rules for the web page
   brain_page.py    draws the page that shows them
   tune.py          a genetic algorithm that tunes the training settings
 configs/tuning/    settings for rl.tune
@@ -229,6 +239,7 @@ docs/              pictures and pages
   diagram_data.json  the real examples they show
   look_inside.html   a guided look inside the trained network
   index.html         front page
+  play.html, play/   the web page where the network solves your scrambles
   PLAN.md            the plan, and what has been done
 tests/             run with python -m pytest; GitHub also runs them on every push
 models/            saved networks (from training or the release, not in git)

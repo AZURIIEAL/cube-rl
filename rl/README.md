@@ -57,6 +57,7 @@ The older copy is refreshed every 200 steps. Correct estimates spread outwards f
 | `search.py` | Beam search: keeps the 2,000 best positions open at each turn. `game.play --player ai` uses it |
 | `live.py` | Saved networks, and the snapshots the window reads |
 | `look_inside.py` | Experiments on what the circle CNN's filters learned |
+| `export_web.py` | Prepares the network and the rules for the web page in `docs/play/` |
 | `brain_page.py` | Draws the page that shows them |
 | `tune.py` | A genetic algorithm that tunes the training settings. See below |
 | `watch.py` | The window. It's drawn by `game/view_grid.py` |
