@@ -14,7 +14,7 @@ import torch
 from rl.network import build
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN_RUN = "ten-circles"   # the network used unless another --run is given
+MAIN_RUN = "full-circles"   # the network used unless another --run is given
 
 
 def folder(run):

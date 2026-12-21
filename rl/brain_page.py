@@ -322,6 +322,8 @@ def section_switch_off(data, best):
     groups = "".join(
         f"<tr><td>{size} of 64</td><td>{share:.1%}</td><td>{bar(share, 300, GREEN)}</td></tr>"
         for size, share in [(0, base), *zip(GROUPS, data["group_solved"].mean(1))])
+    blocks = [float(share) for share in data["block_solved"]]
+    least, most = blocks.index(max(blocks)) + 1, blocks.index(min(blocks)) + 1
     layers = "".join(f"<tr><td>Block {i}</td><td>{share:.1%}</td><td>{bar(share, 300, GREEN)}</td></tr>"
                      for i, share in [*enumerate(data["block_solved"], 1), ("1 to 4 together", float(data["none_solved"]))])
     return f"""
@@ -346,10 +348,12 @@ average, when that filter goes silent. The 5 starred filters come from it.</li><
 <h3>A whole block at once</h3>
 <p>Here all 64 filters of one block go silent, so in that block no dot can see its neighbours.</p>
 <table class="results"><tr><th>switched off</th><th>solved</th><th></th></tr>{layers}</table>
-<div class="box plain"><h4>Why it survives losing a block</h4>
+<div class="box plain"><h4>Why losing a block isn't always fatal</h4>
 <p>Each block only <b>adds</b> to what the dots already know: there's a shortcut past it. So when one block goes silent, the colours
 still reach the dense layer at the end, along with what the other three blocks found. That dense layer holds most of the network's
-numbers, and it can see all 54 dots at once. With all four blocks silent, it's working from the colours alone, and
+numbers, and it can see all 54 dots at once.</p>
+<p>The blocks don't matter equally. Losing block {least} still leaves {max(blocks):.1%} solved, but losing block {most} leaves only
+<b>{min(blocks):.1%}</b>. With all four blocks silent, it's working from the colours alone, and
 <b>{float(data["none_solved"]):.1%}</b> is what's left.</p></div>
 {code('''
 def switch_off(module, inputs):
@@ -363,7 +367,7 @@ network.blocks[0].merge.register_forward_pre_hook(switch_off)     # then solve t
 
 def chart(data):
     """The network's guess against the scramble length."""
-    left, top, wide, high, across, up = 60, 20, 640, 320, 30, 14
+    left, top, wide, high, across, up = 60, 20, 640, 320, 30, 16
     x = lambda v: left + wide * v / across
     y = lambda v: top + high * (1 - v / up)
     path = lambda values: "L".join(f"{x(n):.1f} {y(v):.1f}" for n, v in enumerate(values, 1))
@@ -374,13 +378,13 @@ def chart(data):
                      for v in range(0, across + 1, 5))
     return f"""<svg width="740" viewBox="0 0 740 400" font-size="13" fill="{MUTED}" role="img"
  aria-label="The average guess rises with the scramble length at first, then flattens near {data["guess_mean"][-1]:.0f}.">
-<rect x="{left}" y="{top}" width="{x(10) - left:.1f}" height="{high}" fill="{GREEN}" opacity=".06"/>{lines}
-<text x="{x(5):.1f}" y="{top + 18}" text-anchor="middle" fill="{GREEN}">trained on these</text>
+<rect x="{left}" y="{top}" width="{x(26) - left:.1f}" height="{high}" fill="{GREEN}" opacity=".06"/>{lines}
+<text x="{x(20):.1f}" y="{top + high - 14}" text-anchor="middle" fill="{GREEN}">trained on these</text>
 <path d="M{x(0)} {y(0)}L{x(up):.1f} {y(up)}" stroke="{MUTED}" stroke-dasharray="4 5" fill="none"/>
 <text x="{x(up) + 10:.1f}" y="{y(up) + 14}">guess = scramble length</text>
 <path d="M{path(data["guess_low"])}L{back}Z" fill="{GOLD}" opacity=".18"/>
 <path d="M{path(data["guess_mean"])}" stroke="{GOLD}" stroke-width="3" fill="none"/>
-<text x="{x(30)}" y="{y(data["guess_mean"][-1]) + 46:.1f}" text-anchor="end" fill="{GOLD}">average guess (band: the middle 80% of cubes)</text>
+<text x="{x(30)}" y="{y(data["guess_mean"][-1]) + 74:.1f}" text-anchor="end" fill="{GOLD}">average guess (band: the middle 80% of cubes)</text>
 <text x="{left + wide / 2}" y="{top + high + 48}" text-anchor="middle">random turns in the scramble</text>
 <text transform="translate(16 {top + high / 2}) rotate(-90)" text-anchor="middle">guess (turns left)</text></svg>"""
 
@@ -397,10 +401,10 @@ def section_guesses(data):
 <h3>Further away: it loses count</h3>
 {chart(data)}
 <div class="box"><h4>How to read it</h4>
-<p>Training used scrambles of up to 10 turns. Up to about 8 turns, the guess keeps up with the scramble. After that it
+<p>Training used scrambles of up to 26 turns. Up to about 10 turns, the guess keeps up with the scramble. After that it
 flattens: scrambles of 15 turns get {data["guess_mean"][14]:.1f} on average, and scrambles of 25 turns get {data["guess_mean"][24]:.1f}.</p>
 <p>The dashed line isn't quite the truth. A long scramble can often be solved in fewer turns than it took
-to make, so some flattening is right. But the network never trained on a full scramble, so far away it mostly says "far".</p></div>
+to make, so some flattening is right. But we can't check the true distances out there, and the guesses hardly tell a 20-turn scramble from a 30-turn one.</p></div>
 <div class="box plain"><h4>Why it can still solve full scrambles</h4>
 <p>The guess only has to be <b>a little</b> lower, on average, for cubes that are a little closer. Taking the single best turn
 fails on long scrambles, because one wrong guess leads it astray. <b>Beam search</b> keeps the 2,000 best positions open at
@@ -417,7 +421,7 @@ def section_summary(run, steps, best, data):
 <li><b>Section 1</b> shows <b>what each filter likes</b>, straight from its numbers.</li>
 <li><b>Section 2</b> shows <b>where</b> the filters fire on one real cube.</li>
 <li><b>Section 3</b> shows <b>when</b> each filter fires hardest, across thousands of cubes.</li>
-<li><b>Section 4</b> shows <b>how much it matters</b>: one filter barely, a whole block some, and all four blocks the most.</li>
+<li><b>Section 4</b> shows <b>how much it matters</b>: one filter barely, a whole block anything from a little to nearly everything.</li>
 <li><b>Section 5</b> shows <b>how good the result is</b>: sharp close to solved, vague far away.</li></ul>
 <p>To understand one filter, use sections 1 to 4 together. Take <b>#{best[0]}</b>, the one that shifts the guess most. What it likes
 best is <b>{COLOUR_NAMES[colour]}</b> in the "{SLOTS[slot]}" slot. Find it in section 3 and check whether the ringed dots agree.</p>

@@ -41,6 +41,11 @@ Done when turning any slice in either view turns the same slice in the other.
   - Result (2026-12-20, `ten-mlp`, 2,000 positions per turn, limit 40 turns): solved 100 of 100 scrambles of 25 random turns, in 26.9 turns on average and about 0.5 s of search each
   - Result (2026-12-20, both networks on the same 400 cubes of 25 to 1,000 random turns): the circle CNN solved 400 and the MLP 395. The CNN's solutions were about one turn shorter, and it took 3.1 s per cube against 0.55 s
   - Decision: the circle CNN (`ten-circles`) stays the main network
+- [x] Train on longer scrambles: 3 more hours at up to 26 turns
+  - Result (2026-12-21, the same 200 cubes of 100 random turns, all solved): 24.4 turns on average, down from 25.9
+- [x] `rl/tune.py`: a genetic algorithm that tunes the training settings
+  - Result (2026-12-21, 300 new cubes, all solved): no gain. Its best settings averaged 23.81 turns and the control 23.62
+  - Decision: the control is the main network, saved as `full-circles`. It was trained in three parts (`ten-circles`, `deep-circles`, `control-ga`), 5 hours in total
 - [x] Share solved and average length on long scrambles: done in `rl/search.py`, at 25, 50, 100 and 1,000 random turns
 - [x] `python -m game.play --player ai`: find a solution, then play it on both views. Rename colours with `relative()` first, so cubes with moved centres still work
 

@@ -204,7 +204,7 @@ def collect():
 
     # One filter on the circle where it fires hardest
     colours, places = read_weights(network)
-    which, best = 61, (-1.0,)
+    which, best = 55, (-1.0,)
     for circle, dots in enumerate(CIRCLE_DOTS):
         base = [float(places[which, dot, [p[0] for p in PLACES[dot]].index(circle)]) for dot in dots]
         shown = [states[0][dot] for dot in dots]
@@ -214,7 +214,8 @@ def collect():
                       "colours": best[2], "places": np.round(best[3], 2).tolist()}
 
     # How training went, from the log
-    log = (ROOT / "logs" / f"{MAIN_RUN}.log").read_text(encoding="utf-8")
+    # The first hour of the main network, when it trained on scrambles of 1 to 10 turns
+    log = (ROOT / "logs" / "ten-circles.log").read_text(encoding="utf-8")
     data["training"] = [[float(minutes), [int(share) for share in re.findall(r":\s*(\d+)%", rest)]]
                         for minutes, rest in re.findall(r"([\d.]+) min(.*)", log)]
     DATA.write_text(json.dumps(data), encoding="utf-8", newline="\n")
@@ -579,7 +580,7 @@ def progress(data):
     history = [[0, [0] * 10]] + data["training"]
     tick = .28
     total = tick * len(history) + 2.4
-    d = Diagram("progress", 880, 360, total, "The share of test cubes solved, by scramble length, during one hour of training")
+    d = Diagram("progress", 880, 360, total, "The share of test cubes solved, by scramble length, during the first hour of training")
     d.text(40, 44, "One hour of training", 18, TEXT, "start", 600)
     d.text(40, 66, "Test cubes solved by taking the single best turn each time, without search", 13, anchor="start")
     base, high, wide = 302, 200, 52
@@ -633,12 +634,12 @@ def training_loop():
     total = 2 * 6 * step + 2.4
     d = Diagram("training-loop", 880, 410, total, "The training loop: scramble, look ahead, set targets, learn, refresh, repeat")
     places = [(150, 85), (440, 85), (730, 85), (730, 225), (440, 225), (150, 225)]
-    stages = [("Scramble", ["2,048 solved cubes, by", "1 to 10 random turns"]),
+    stages = [("Scramble", ["2,048 solved cubes, by", "1 to 10, later 26, turns"]),
               ("Look ahead", ["try all 12 turns on each,", "24,576 cubes to score"]),
               ("Set targets", ["1 + the lowest score,", "from an older copy"]),
               ("Learn", ["move the network's guesses", "towards the targets"]),
               ("Refresh the older copy", ["every 200 steps"]),
-              ("Out of time?", ["60 minutes in the main run,", "about 17,000 steps"])]
+              ("Out of time?", ["5 hours in the main run,", "about 85,000 steps"])]
     last = 2 * 6 * step
     for i, ((x, y), (name, lines)) in enumerate(zip(places, stages)):
         d.node(x, y, 212, 90, name, lines, lit=[((i + 6 * lap) * step, (i + 6 * lap) * step + dwell) for lap in (0, 1)])

@@ -37,17 +37,18 @@
   <h2>How it taught itself</h2>
   <p>Nobody showed it how to solve a cube. It was told one thing: a solved cube is <b>0 turns away</b>. From
   there, a cube next to a solved one must be 1 turn away, a cube next to that one must be 2, and so on. After an
-  hour of practice on 36 million cubes, it could guess how far most short scrambles are from solved.</p>
+  hour of practice on 36 million cubes, it could guess how far most short scrambles are from solved. Four more hours,
+  on scrambles of up to 26 turns, made its solutions about two turns shorter.</p>
   <img src="diagrams/progress.svg" alt="During an hour of training, short scrambles reach 100% solved first and longer ones follow.">
 
   <h2>Solving a full scramble</h2>
-  <p>It only practised on scrambles of up to 10 turns. For a fully mixed cube its guesses are rough, so it keeps
+  <p>For a fully mixed cube its guesses are still rough, so it keeps
   the <b>2,000 most promising positions</b> open at every turn, until one of them gets home.</p>
-  <img src="diagrams/search.svg" alt="One real search. The path that solves the cube falls to place 1,627 at turn 6, then climbs back to first.">
+  <img src="diagrams/search.svg" alt="One real search. The path that solves the cube falls to place 866 at turn 5, then climbs back to first.">
   <table>
     <tr><th>Cubes shuffled 1,000 times</th><th>Solved</th><th>Average solution</th></tr>
-    <tr class="win"><td>Circle CNN: filters that slide round the circles</td><td>100 of 100</td><td>26.1 turns</td></tr>
-    <tr><td>MLP: a plain network that knows nothing about circles</td><td>99 of 100</td><td>27.3 turns</td></tr>
+    <tr class="win"><td>Circle CNN: filters that slide round the circles (5 hours of training)</td><td>100 of 100</td><td>23.9 turns</td></tr>
+    <tr><td>MLP: a plain network that knows nothing about circles (1 hour)</td><td>99 of 100</td><td>27.3 turns</td></tr>
   </table>
 
   <div class="links">

@@ -80,84 +80,84 @@
 <text x="84" y="346" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="end">2,000</text>
 <text x="0" y="0" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle" transform="translate(34 222.0) rotate(-90)">place in the beam</text>
 <text x="118" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">1</text>
-<circle class="a0" opacity="0" cx="118.0" cy="145.8" r="6.5" fill="#ffcd60"/>
-<g class="a1" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 1: 12 positions reached, 12 of them new. The winning path is number 4</text></g>
+<circle class="a0" opacity="0" cx="118.0" cy="171.4" r="6.5" fill="#ffcd60"/>
+<g class="a1" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 1: 12 positions reached, 12 of them new. The winning path is number 9</text></g>
 <text x="153.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">2</text>
-<path class="a2" opacity="0" d="M118.0 145.8L153.5 183.0" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a2" opacity="0" cx="153.5" cy="183.0" r="6.5" fill="#ffcd60"/>
-<g class="a3" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 2: 144 positions reached, 114 of them new. The winning path is number 13</text></g>
+<path class="a2" opacity="0" d="M118.0 171.4L153.5 195.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a2" opacity="0" cx="153.5" cy="195.0" r="6.5" fill="#ffcd60"/>
+<g class="a3" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 2: 144 positions reached, 114 of them new. The winning path is number 19</text></g>
 <text x="189" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">3</text>
-<path class="a4" opacity="0" d="M153.5 183.0L189.0 174.7" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a4" opacity="0" cx="189.0" cy="174.7" r="6.5" fill="#ffcd60"/>
-<g class="a5" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 3: 1,368 positions reached, 1,068 of them new. The winning path is number 10</text></g>
+<path class="a4" opacity="0" d="M153.5 195.0L189.0 167.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a4" opacity="0" cx="189.0" cy="167.7" r="6.5" fill="#ffcd60"/>
+<g class="a5" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 3: 1,368 positions reached, 1,068 of them new. The winning path is number 8</text></g>
 <text x="224.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">4</text>
-<path class="a6" opacity="0" d="M189.0 174.7L224.5 152.8" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a6" opacity="0" cx="224.5" cy="152.8" r="6.5" fill="#ffcd60"/>
-<g class="a7" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 4: 12,816 positions reached, 10,011 of them new. The winning path is number 5</text></g>
+<path class="a6" opacity="0" d="M189.0 167.7L224.5 216.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a6" opacity="0" cx="224.5" cy="216.0" r="6.5" fill="#ffcd60"/>
+<g class="a7" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 4: 12,816 positions reached, 10,011 of them new. The winning path is number 37</text></g>
 <text x="260" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">5</text>
-<path class="a8" opacity="0" d="M224.5 152.8L260.0 163.4" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a8" opacity="0" cx="260.0" cy="163.4" r="6.5" fill="#ffcd60"/>
-<g class="a9" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 5: 24,000 positions reached, 20,258 of them new. The winning path is number 7</text></g>
+<path class="a8" opacity="0" d="M224.5 216.0L260.0 315.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a8" opacity="0" cx="260.0" cy="315.6" r="6.5" fill="#ffcd60"/>
+<g class="a9" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 5: 24,000 positions reached, 20,128 of them new. The winning path is number 866</text></g>
 <text x="295.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">6</text>
-<path class="a10" opacity="0" d="M260.0 163.4L295.5 335.5" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a10" opacity="0" cx="295.5" cy="335.5" r="6.5" fill="#ffcd60"/>
-<g class="a11" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 6: 24,000 positions reached, 20,995 of them new. The winning path is number 1,627</text></g>
+<path class="a10" opacity="0" d="M260.0 315.6L295.5 299.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a10" opacity="0" cx="295.5" cy="299.6" r="6.5" fill="#ffcd60"/>
+<g class="a11" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 6: 24,000 positions reached, 20,767 of them new. The winning path is number 522</text></g>
 <text x="331" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">7</text>
-<path class="a12" opacity="0" d="M295.5 335.5L331.0 189.5" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a12" opacity="0" cx="331.0" cy="189.5" r="6.5" fill="#ffcd60"/>
-<g class="a13" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 7: 24,000 positions reached, 21,169 of them new. The winning path is number 16</text></g>
+<path class="a12" opacity="0" d="M295.5 299.6L331.0 254.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a12" opacity="0" cx="331.0" cy="254.5" r="6.5" fill="#ffcd60"/>
+<g class="a13" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 7: 24,000 positions reached, 20,953 of them new. The winning path is number 125</text></g>
 <text x="366.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">8</text>
-<path class="a14" opacity="0" d="M331.0 189.5L366.5 216.0" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a14" opacity="0" cx="366.5" cy="216.0" r="6.5" fill="#ffcd60"/>
-<g class="a15" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 8: 24,000 positions reached, 21,136 of them new. The winning path is number 37</text></g>
+<path class="a14" opacity="0" d="M331.0 254.5L366.5 276.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a14" opacity="0" cx="366.5" cy="276.3" r="6.5" fill="#ffcd60"/>
+<g class="a15" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 8: 24,000 positions reached, 21,041 of them new. The winning path is number 250</text></g>
 <text x="402" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">9</text>
-<path class="a16" opacity="0" d="M366.5 216.0L402.0 261.9" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a16" opacity="0" cx="402.0" cy="261.9" r="6.5" fill="#ffcd60"/>
-<g class="a17" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 9: 24,000 positions reached, 21,110 of them new. The winning path is number 158</text></g>
+<path class="a16" opacity="0" d="M366.5 276.3L402.0 278.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a16" opacity="0" cx="402.0" cy="278.3" r="6.5" fill="#ffcd60"/>
+<g class="a17" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 9: 24,000 positions reached, 21,056 of them new. The winning path is number 266</text></g>
 <text x="437.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">10</text>
-<path class="a18" opacity="0" d="M402.0 261.9L437.5 220.0" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a18" opacity="0" cx="437.5" cy="220.0" r="6.5" fill="#ffcd60"/>
-<g class="a19" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 10: 24,000 positions reached, 21,017 of them new. The winning path is number 42</text></g>
+<path class="a18" opacity="0" d="M402.0 278.3L437.5 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a18" opacity="0" cx="437.5" cy="102.0" r="6.5" fill="#ffcd60"/>
+<g class="a19" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 10: 24,000 positions reached, 21,040 of them new. The winning path is number 1</text></g>
 <text x="473" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">11</text>
-<path class="a20" opacity="0" d="M437.5 220.0L473.0 245.8" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a20" opacity="0" cx="473.0" cy="245.8" r="6.5" fill="#ffcd60"/>
-<g class="a21" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 11: 24,000 positions reached, 21,018 of them new. The winning path is number 95</text></g>
+<path class="a20" opacity="0" d="M437.5 102.0L473.0 136.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a20" opacity="0" cx="473.0" cy="136.7" r="6.5" fill="#ffcd60"/>
+<g class="a21" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 11: 24,000 positions reached, 21,026 of them new. The winning path is number 3</text></g>
 <text x="508.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">12</text>
-<path class="a22" opacity="0" d="M473.0 245.8L508.5 312.0" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a22" opacity="0" cx="508.5" cy="312.0" r="6.5" fill="#ffcd60"/>
-<g class="a23" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 12: 24,000 positions reached, 20,930 of them new. The winning path is number 774</text></g>
+<path class="a22" opacity="0" d="M473.0 136.7L508.5 260.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a22" opacity="0" cx="508.5" cy="260.4" r="6.5" fill="#ffcd60"/>
+<g class="a23" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 12: 24,000 positions reached, 21,069 of them new. The winning path is number 151</text></g>
 <text x="544" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">13</text>
-<path class="a24" opacity="0" d="M508.5 312.0L544.0 319.9" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a24" opacity="0" cx="544.0" cy="319.9" r="6.5" fill="#ffcd60"/>
-<g class="a25" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 13: 24,000 positions reached, 20,883 of them new. The winning path is number 994</text></g>
+<path class="a24" opacity="0" d="M508.5 260.4L544.0 167.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a24" opacity="0" cx="544.0" cy="167.7" r="6.5" fill="#ffcd60"/>
+<g class="a25" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 13: 24,000 positions reached, 21,002 of them new. The winning path is number 8</text></g>
 <text x="579.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">14</text>
-<path class="a26" opacity="0" d="M544.0 319.9L579.5 329.1" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a26" opacity="0" cx="579.5" cy="329.1" r="6.5" fill="#ffcd60"/>
-<g class="a27" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 14: 24,000 positions reached, 20,817 of them new. The winning path is number 1,328</text></g>
+<path class="a26" opacity="0" d="M544.0 167.7L579.5 183.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a26" opacity="0" cx="579.5" cy="183.0" r="6.5" fill="#ffcd60"/>
+<g class="a27" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 14: 24,000 positions reached, 20,946 of them new. The winning path is number 13</text></g>
 <text x="615" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">15</text>
-<path class="a28" opacity="0" d="M579.5 329.1L615.0 288.3" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a28" opacity="0" cx="615.0" cy="288.3" r="6.5" fill="#ffcd60"/>
-<g class="a29" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 15: 24,000 positions reached, 20,757 of them new. The winning path is number 365</text></g>
+<path class="a28" opacity="0" d="M579.5 183.0L615.0 123.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a28" opacity="0" cx="615.0" cy="123.9" r="6.5" fill="#ffcd60"/>
+<g class="a29" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 15: 24,000 positions reached, 20,770 of them new. The winning path is number 2</text></g>
 <text x="650.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">16</text>
-<path class="a30" opacity="0" d="M615.0 288.3L650.5 189.5" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a30" opacity="0" cx="650.5" cy="189.5" r="6.5" fill="#ffcd60"/>
-<g class="a31" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 16: 24,000 positions reached, 20,673 of them new. The winning path is number 16</text></g>
+<path class="a30" opacity="0" d="M615.0 123.9L650.5 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a30" opacity="0" cx="650.5" cy="102.0" r="6.5" fill="#ffcd60"/>
+<g class="a31" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 16: 24,000 positions reached, 20,695 of them new. The winning path is number 1</text></g>
 <text x="686" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">17</text>
-<path class="a32" opacity="0" d="M650.5 189.5L686.0 171.4" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a32" opacity="0" cx="686.0" cy="171.4" r="6.5" fill="#ffcd60"/>
-<g class="a33" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 17: 24,000 positions reached, 20,577 of them new. The winning path is number 9</text></g>
+<path class="a32" opacity="0" d="M650.5 102.0L686.0 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a32" opacity="0" cx="686.0" cy="102.0" r="6.5" fill="#ffcd60"/>
+<g class="a33" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 17: 24,000 positions reached, 20,618 of them new. The winning path is number 1</text></g>
 <text x="721.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">18</text>
-<path class="a34" opacity="0" d="M686.0 171.4L721.5 136.7" stroke="#ffcd60" stroke-width="2.5"/>
-<circle class="a34" opacity="0" cx="721.5" cy="136.7" r="6.5" fill="#ffcd60"/>
-<g class="a35" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 18: 24,000 positions reached, 20,540 of them new. The winning path is number 3</text></g>
+<path class="a34" opacity="0" d="M686.0 102.0L721.5 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a34" opacity="0" cx="721.5" cy="102.0" r="6.5" fill="#ffcd60"/>
+<g class="a35" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 18: 24,000 positions reached, 20,711 of them new. The winning path is number 1</text></g>
 <text x="757" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">19</text>
-<path class="a36" opacity="0" d="M721.5 136.7L757.0 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<path class="a36" opacity="0" d="M721.5 102.0L757.0 102.0" stroke="#ffcd60" stroke-width="2.5"/>
 <circle class="a36" opacity="0" cx="757.0" cy="102.0" r="6.5" fill="#ffcd60"/>
-<g class="a37" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 19: 24,000 positions reached, 20,601 of them new. The winning path is number 1</text></g>
+<g class="a37" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 19: 24,000 positions reached, 20,711 of them new. The winning path is number 1</text></g>
 <text x="792.5" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">20</text>
 <path class="a38" opacity="0" d="M757.0 102.0L792.5 102.0" stroke="#ffcd60" stroke-width="2.5"/>
 <circle class="a38" opacity="0" cx="792.5" cy="102.0" r="6.5" fill="#ffcd60"/>
-<g class="a39" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 20: 24,000 positions reached, 20,363 of them new. The winning path is number 1</text></g>
+<g class="a39" opacity="0"><text x="440" y="424" font-size="15" fill="#ecf1fa" font-weight="600" text-anchor="middle">turn 20: 24,000 positions reached, 20,511 of them new. The winning path is number 1</text></g>
 <text x="828" y="372" font-size="12" fill="#9aa7c2" font-weight="400" text-anchor="middle">21</text>
 <path class="a40" opacity="0" d="M792.5 102.0L828.0 102.0" stroke="#ffcd60" stroke-width="2.5"/>
 <circle class="a40" opacity="0" cx="828.0" cy="102.0" r="6.5" fill="#6ef5aa"/>

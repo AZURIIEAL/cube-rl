@@ -5,7 +5,8 @@ A network learns to estimate how many turns a cube is from solved. To solve a cu
 The [main README](../README.md) explains how it learns, with animated diagrams. This page covers the commands and the code.
 
 ```
-python -m rl.train --run ten-circles --max-turns 10 --minutes 60     train the main network
+python -m rl.train --run full-circles --max-turns 10 --minutes 60     train the main network: one hour on short scrambles,
+python -m rl.train --run full-circles --resume --max-turns 26 --minutes 300     then four more on scrambles of up to 26 turns
 python -m rl.train --watch                        a short run: scrambles of up to 5 turns
 python -m rl.train --net mlp                      train the baseline
 python -m rl.train --resume --minutes 30          carry on until 30 minutes in total
@@ -16,7 +17,7 @@ python -m rl.look_inside                          draw a page about what its fil
 python -m rl.tune                                 tune the training settings with a genetic algorithm
 ```
 
-Ctrl+C stops training and saves it in `models/<run>/`. All commands except `rl.train` use the run `ten-circles` unless you add `--run name`. To change that, edit `MAIN_RUN` in `live.py`.
+Ctrl+C stops training and saves it in `models/<run>/`. All commands except `rl.train` use the run `full-circles` unless you add `--run name`. To change that, edit `MAIN_RUN` in `live.py`.
 
 ## Watching
 
@@ -70,6 +71,8 @@ The older copy is refreshed every 200 steps. Correct estimates spread outwards f
 4. After 4 generations of 8, the best settings train for an hour. So does a **control**, with the normal settings, for the same hour. Both are then scored on 300 new cubes with the full search.
 
 The control matters because any extra training helps. The search has only found something if the tuned network beats the control.
+
+**Result (2026-12-21):** it didn't. The best settings (learning rate 0.000235, up to 23 turns, refresh every 168 steps) averaged 23.81 turns, the control 23.62, and the starting network 23.95. All three solved 300 of 300. The control is now the main network, `full-circles`.
 
 Every result is saved in `results/<study>/` as soon as it's ready. If the search stops, run the same command and it carries on from there.
 

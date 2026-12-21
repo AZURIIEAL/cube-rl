@@ -71,7 +71,7 @@
 <g class="a0" opacity="0" fill="none" stroke="#6ef5aa"><rect x="44" y="40" width="212" height="90" rx="12" stroke-width="10" stroke-opacity=".18"/><rect x="44" y="40" width="212" height="90" rx="12" stroke-width="2.5"/></g>
 <text x="150" y="71" font-size="16" fill="#ecf1fa" font-weight="600" text-anchor="middle">Scramble</text>
 <text x="150" y="91" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">2,048 solved cubes, by</text>
-<text x="150" y="110" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">1 to 10 random turns</text>
+<text x="150" y="110" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">1 to 10, later 26, turns</text>
 <rect x="334" y="40" width="212" height="90" rx="12" fill="#151b2b" stroke="#44516f" stroke-opacity=".7" stroke-width="1.5"/>
 <g class="a1" opacity="0" fill="none" stroke="#6ef5aa"><rect x="334" y="40" width="212" height="90" rx="12" stroke-width="10" stroke-opacity=".18"/><rect x="334" y="40" width="212" height="90" rx="12" stroke-width="2.5"/></g>
 <text x="440" y="71" font-size="16" fill="#ecf1fa" font-weight="600" text-anchor="middle">Look ahead</text>
@@ -94,8 +94,8 @@
 <rect x="44" y="180" width="212" height="90" rx="12" fill="#151b2b" stroke="#44516f" stroke-opacity=".7" stroke-width="1.5"/>
 <g class="a5" opacity="0" fill="none" stroke="#6ef5aa"><rect x="44" y="180" width="212" height="90" rx="12" stroke-width="10" stroke-opacity=".18"/><rect x="44" y="180" width="212" height="90" rx="12" stroke-width="2.5"/></g>
 <text x="150" y="211" font-size="16" fill="#ecf1fa" font-weight="600" text-anchor="middle">Out of time?</text>
-<text x="150" y="231" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">60 minutes in the main run,</text>
-<text x="150" y="250" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">about 17,000 steps</text>
+<text x="150" y="231" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">5 hours in the main run,</text>
+<text x="150" y="250" font-size="13" fill="#9aa7c2" font-weight="400" text-anchor="middle">about 85,000 steps</text>
 <rect x="334" y="317" width="212" height="66" rx="12" fill="#151b2b" stroke="#44516f" stroke-opacity=".7" stroke-width="1.5"/>
 <g class="a27" opacity="0" fill="none" stroke="#6ef5aa"><rect x="334" y="317" width="212" height="66" rx="12" stroke-width="10" stroke-opacity=".18"/><rect x="334" y="317" width="212" height="66" rx="12" stroke-width="2.5"/></g>
 <text x="440" y="345.5" font-size="16" fill="#ecf1fa" font-weight="600" text-anchor="middle">Finished</text>

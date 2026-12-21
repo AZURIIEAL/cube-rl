@@ -14,12 +14,12 @@ Fully scrambled cubes, solved with beam search that keeps 2,000 positions open. 
 
 | Random turns | Circle CNN (main) | Average solution | MLP (baseline) | Average solution |
 |---|---|---|---|---|
-| 25 | **100 of 100** | 25.4 turns | 98 of 100 | 26.5 turns |
-| 50 | **100 of 100** | 26.0 turns | 99 of 100 | 27.1 turns |
-| 100 | **100 of 100** | 26.1 turns | 99 of 100 | 27.4 turns |
-| 1,000 | **100 of 100** | 26.1 turns | 99 of 100 | 27.3 turns |
+| 25 | **100 of 100** | 23.5 turns | 98 of 100 | 26.5 turns |
+| 50 | **100 of 100** | 23.8 turns | 99 of 100 | 27.1 turns |
+| 100 | **100 of 100** | 24.1 turns | 99 of 100 | 27.4 turns |
+| 1,000 | **100 of 100** | 23.9 turns | 99 of 100 | 27.3 turns |
 
-Each network trained for one hour on an RTX 3050, only on scrambles of up to 10 turns. The CNN thinks for about 3 seconds per cube and the MLP for about half a second. More shuffling doesn't make a cube harder after a while, because any cube can be solved in 26 quarter turns or fewer. See [Circle CNN or MLP?](#circle-cnn-or-mlp) for the full comparison. The trained networks aren't in the repo, since `models/` is excluded.
+The CNN trained for five hours on an RTX 3050 and the MLP for one, so this table isn't a fair race between them. With one hour each, the CNN averaged 25.4 to 26.1 turns on these cubes. The CNN thinks for about 3 seconds per cube and the MLP for about half a second. More shuffling doesn't make a cube harder after a while, because any cube can be solved in 26 quarter turns or fewer. See [Circle CNN or MLP?](#circle-cnn-or-mlp) for the comparison with equal training time. The trained networks aren't in the repo, since `models/` is excluded.
 
 ## Setup
 
@@ -37,8 +37,8 @@ pip install -r requirements.txt
 python -m game.play                      play it yourself
 python -m game.play --player ai          watch the trained network solve a cube
 python -m game.play --player undo        watch a bot take the scramble back
-python -m rl.train --run ten-circles --max-turns 10 --minutes 60     train the main network
-python -m rl.train --run ten-circles --resume --minutes 90           continue it to 90 minutes in total
+python -m rl.train --run full-circles --max-turns 10 --minutes 60               train the main network: one hour on short scrambles,
+python -m rl.train --run full-circles --resume --max-turns 26 --minutes 300      then four more on scrambles of up to 26 turns
 python -m rl.train --watch               a short run, with a window showing 100 cubes being solved
 python -m rl.watch                       open that window again at any time
 python -m rl.evaluate                    score the network without search
@@ -48,7 +48,7 @@ python -m rl.tune                        tune the training settings with a genet
 python -m pytest                         run the tests
 ```
 
-`--player ai` and the last four `rl` commands use the run called `ten-circles`. Add `--run name` to use another one. The game's controls are in [game/README.md](game/README.md), and every training option is in [rl/README.md](rl/README.md).
+`--player ai`, `rl.watch`, `rl.evaluate`, `rl.search` and `rl.look_inside` use the run called `full-circles`. Add `--run name` to use another one. The game's controls are in [game/README.md](game/README.md), and every training option is in [rl/README.md](rl/README.md).
 
 ## How the network learns
 
@@ -81,9 +81,9 @@ At first only the cubes next to the solved one get a sensible target. Those gues
 
 Taking the single best turn works for short scrambles, but one wrong guess is enough to get lost. **Beam search** keeps the 2,000 most promising positions at every turn and drops the rest, until one of them can be solved.
 
-![A chart of one real search over 21 turns. The path that solves the cube starts near the top of the beam, falls to place 1,627 at turn 6 and 1,328 at turn 14, then climbs to first place.](docs/diagrams/search.svg)
+![A chart of one real search over 21 turns. The path that solves the cube starts near the top of the beam, falls to place 866 at turn 5 and 151 at turn 12, then climbs to first place.](docs/diagrams/search.svg)
 
-In this search the path that solved the cube was once ranked 1,627th. With only the favourite kept, it would have been thrown away at the first turn.
+In this search the path that solved the cube was once ranked 866th. With only the favourite kept, it would have been thrown away at the first turn.
 
 ## Workflow
 
@@ -95,7 +95,7 @@ Dashed yellow boxes are files. Pressing Ctrl+C during training saves both before
 
 ### The training loop
 
-One step trains on 2,048 cubes, so the hour-long run took 17,430 steps and about 36 million cubes.
+One step trains on 2,048 cubes, so the main network's five hours came to 84,990 steps and about 174 million cubes.
 
 ![Each step scrambles cubes, looks one turn ahead, sets targets with an older copy of the network, and learns. The older copy is refreshed every 200 steps.](docs/diagrams/training-loop.svg)
 
@@ -119,7 +119,7 @@ A filter looks at three neighbouring dots on a circle. It has a number for each 
 
 ![A three-dot window steps round a circle of 12 dots. At each step, three numbers from the filter's table are added up and the result fills in one dot of the output.](docs/diagrams/conv.svg)
 
-Nobody chose these numbers. This filter, number 61, taught itself to look for a run of green.
+Nobody chose these numbers. This filter, number 55, taught itself to look for a run of green.
 
 ## Looking inside the network
 
@@ -131,7 +131,7 @@ Nobody chose these numbers. This filter, number 61, taught itself to look for a 
 4. **Switch it off**: silences filters and counts the cubes the network no longer solves.
 5. **Are its guesses any good?** Checks them against the true distance of all 105,046 cubes within 5 turns of solved.
 
-Switching off any one filter cost at most 0.7 percentage points, and a whole block about 5 to 10. With all four blocks silent, it solved under 1% instead of 79%. So what it knows is spread across many filters, but it does depend on the circles.
+It solved 87% of the test scrambles (6 to 10 turns, no search). Switching off any one filter cost at most 1 percentage point, but whole blocks matter: without block 2 it still solved 79%, and without block 4 only 0.4%. So what it knows is spread across many filters, but it does depend on the circles.
 
 The page is [docs/look_inside.html](docs/look_inside.html), published with GitHub Pages from the `docs/` folder, along with a [front page](https://azuriieal.github.io/cube-rl/). To redraw the page from your own trained network:
 
@@ -143,7 +143,7 @@ The first run takes about 3 minutes on an RTX 3050. The results are saved in `mo
 
 ## Circle CNN or MLP?
 
-The baseline is an MLP: plain fully connected layers that know nothing about circles. Both trained for one hour on the same GPU:
+The baseline is an MLP: plain fully connected layers that know nothing about circles. Both trained for one hour on the same GPU, on scrambles of up to 10 turns:
 
 | | Circle CNN | MLP |
 |---|---|---|
@@ -157,7 +157,22 @@ The baseline is an MLP: plain fully connected layers that know nothing about cir
 
 The CNN learns about as much from each cube with half the weights, and with the same search it finds shorter solutions. The MLP is much faster, so in an hour it sees six times more cubes, and it scores higher without search. It can also afford a wider search: with 10,000 positions it solved 100 of 100 cubes in 24.5 turns on average, taking 2.1 seconds each. That was on a different set of cubes.
 
-The CNN is the main network because its circles are what this project is about. These are single runs, so small differences may be luck.
+The CNN is the main network because its circles are what this project is about, and it's the one that trained for four more hours. These are single runs, so small differences may be luck.
+
+## Making it better
+
+Two things were tried on the CNN after its first hour. Average solutions on the same 200 cubes of 100 random turns, all solved:
+
+| Network | Training | Average solution |
+|---|---|---|
+| First hour | 1 hour, up to 10 turns | 25.9 turns |
+| Longer scrambles | + 3 hours, up to 26 turns | 24.4 turns |
+| Normal settings again (main) | + 1 more hour | **24.2 turns** |
+| Genetic algorithm's settings | + 1 more hour | **24.2 turns** |
+
+**More training on longer scrambles helped.** Both changed at once, so this doesn't show which one mattered.
+
+**The genetic algorithm didn't help.** It trained 26 networks with different learning rates, scramble lengths and refresh intervals, and bred the best ones. Its winner did no better than a control that trained for the same extra hour with the normal settings: on 300 other cubes, the averages were 23.8 and 23.6 turns. See [how it works](rl/README.md#tuning-with-a-genetic-algorithm).
 
 ## Code structure
 
