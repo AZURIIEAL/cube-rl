@@ -248,7 +248,7 @@ results/           what rl.tune tried and how each one scored (not in git)
 
 ### What depends on what
 
-![Seven programs on the left light up in turn, with the files each one needs. All of them use rules.py.](docs/diagrams/dependencies.svg)
+![Eight programs on the left light up in turn, with the files each one needs. All of them use rules.py.](docs/diagrams/dependencies.svg)
 
 `rules.py` imports nothing from the rest of the project.
 

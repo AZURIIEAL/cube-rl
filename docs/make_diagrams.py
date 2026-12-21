@@ -690,7 +690,8 @@ def find_imports():
 def dependencies():
     """The programs on the left and what each one uses, read from the import lines."""
     imports = find_imports()
-    columns = ((150, ["game/play.py", "rl/train.py", "rl/watch.py", "rl/evaluate.py", "rl/search.py", "rl/look_inside.py", "rl/tune.py"]),
+    columns = ((150, ["game/play.py", "rl/train.py", "rl/watch.py", "rl/evaluate.py", "rl/search.py", "rl/look_inside.py", "rl/tune.py",
+                     "rl/export_web.py"]),
                (440, ["rl/live.py", "rl/network.py", "rl/env.py", "rl/brain_page.py"]),
                (730, ["game/rules.py", "game/view.py", "game/view_circles.py", "game/view_cube.py", "game/view_grid.py", "game/style.py"]))
     spots = {}
@@ -699,7 +700,7 @@ def dependencies():
             spots[name] = x, 100 + i * 66 + (66 if len(names) == 4 else 0)
     assert set(spots) == set(imports), set(spots) ^ set(imports)
     roots, hold = columns[0][1], 2.6
-    d = Diagram("dependencies", 880, 590, hold * len(roots), "Which files each program uses")
+    d = Diagram("dependencies", 880, 656, hold * len(roots), "Which files each program uses")
     for x, words in ((150, "Programs"), (440, "Learning"), (730, "The game")):
         d.text(x, 44, words, 16, TEXT, weight=600)
     for name, (x, y) in spots.items():
@@ -733,7 +734,7 @@ def dependencies():
                 parts += f'<path d="{path}" fill="none" stroke="{GREEN}" stroke-opacity=".75" stroke-width="2"{dash}/>'
         d.back.append(f'<g class="{d.lit([(hold * i + .05, hold * (i + 1) - .4)], .2, .3)}" opacity="0">{parts}</g>')
     d.back.reverse()
-    d.text(440, 574, "Lit up: everything the program needs. Lines: what it imports itself. Dashed: loaded only when it's used.", 13)
+    d.text(440, 640, "Lit up: everything the program needs. Lines: what it imports itself. Dashed: loaded only when it's used.", 13)
     d.save()
 
 
