@@ -19,7 +19,7 @@ Fully scrambled cubes, solved with beam search that keeps 2,000 positions open. 
 | 100 | **100 of 100** | 24.1 turns | 99 of 100 | 27.4 turns |
 | 1,000 | **100 of 100** | 23.9 turns | 99 of 100 | 27.3 turns |
 
-The CNN trained for five hours on an RTX 3050 and the MLP for one, so this table isn't a fair race between them. With one hour each, the CNN averaged 25.4 to 26.1 turns on these cubes. The CNN thinks for about 3 seconds per cube and the MLP for about half a second. More shuffling doesn't make a cube harder after a while, because any cube can be solved in 26 quarter turns or fewer. See [Circle CNN or MLP?](#circle-cnn-or-mlp) for the comparison with equal training time. The trained networks aren't in the repo, since `models/` is excluded.
+The CNN trained for five hours on an RTX 3050 and the MLP for one, so this table isn't a fair race between them. With one hour each, the CNN averaged 25.4 to 26.1 turns on these cubes. The CNN thinks for about 3 seconds per cube and the MLP for about half a second. More shuffling doesn't make a cube harder after a while, because any cube can be solved in 26 quarter turns or fewer. See [Circle CNN or MLP?](#circle-cnn-or-mlp) for the comparison with equal training time. Both trained networks can be [downloaded](#download-the-trained-networks).
 
 ## Setup
 
@@ -30,6 +30,20 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+### Download the trained networks
+
+To skip training, download the networks from the [v1.0 release](https://github.com/AZURIIEAL/cube-rl/releases/tag/v1.0). Run this in the project folder:
+
+```
+$release = "https://github.com/AZURIIEAL/cube-rl/releases/download/v1.0"
+mkdir models\full-circles, models\ten-mlp
+curl.exe -L "$release/full-circles.pt" -o models\full-circles\latest.pt
+curl.exe -L "$release/ten-mlp.pt" -o models\ten-mlp\latest.pt
+python -m game.play --player ai
+```
+
+`full-circles` (7.4 MB) is the main network, and `ten-mlp` (15.3 MB) is the baseline, used with `--run ten-mlp`. They're for playing and scoring. They can't be trained further with `--resume`, because the optimizer's state isn't included.
 
 ## Commands
 
@@ -217,7 +231,7 @@ docs/              pictures and pages
   index.html         front page
   PLAN.md            the plan, and what has been done
 tests/             run with python -m pytest; GitHub also runs them on every push
-models/            saved networks (created by training, not in git)
+models/            saved networks (from training or the release, not in git)
 results/           what rl.tune tried and how each one scored (not in git)
 ```
 
