@@ -9,6 +9,7 @@ Run these from the project folder (the one above this), with the virtual environ
 ```
 python -m game.play                    play it yourself
 python -m game.play --player ai        watch the trained network solve a cube
+python -m game.play --player ai --manual    scramble it yourself, then let the network solve it
 python -m game.play --player undo      watch a bot take the scramble back
 python -m game.play --player random    watch random turns
 ```
@@ -16,6 +17,14 @@ python -m game.play --player random    watch random turns
 The network thinks for about 3 seconds before it starts turning. To use another one, add `--run name`.
 
 `--scramble 5` sets how many turns a scramble has, and `--seed 1` makes the scrambles repeatable.
+
+## Scramble it yourself
+
+With any bot, press `M` or click **Scramble by hand** (or start with `--manual`). The cube goes back to solved and waits for you:
+
+1. Turn it with the keys or the mouse, as below. `S` adds a random scramble and `Z` takes a turn back.
+2. Press `Enter` or click **Start**, and the bot solves it from there.
+3. When it's done, turn the cube again for another go, or press `M` for automatic scrambles.
 
 ## Controls
 
@@ -37,6 +46,8 @@ Pick a circle, then turn it:
 | C | Reset the camera |
 | `+` / `-` | Change speed |
 | Space | Pause a bot |
+| M | With a bot: scramble by hand, or go back to automatic scrambles |
+| Enter | Start the bot after scrambling by hand |
 | Esc | Quit |
 
 With the mouse:

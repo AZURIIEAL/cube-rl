@@ -2,11 +2,13 @@
 
     python -m game.play                   play it yourself
     python -m game.play --player ai       watch the trained network solve it
+    python -m game.play --player ai --manual     scramble it yourself, then let the network solve it
     python -m game.play --player undo     watch a bot that takes the scramble back
     python -m game.play --player random   watch random turns
 
 1/2/3: circle group   Q/W/E: inner, middle, outer circle   Right/Left: turn it
 S: scramble   Z: undo   R: reset   N: numbers   C: camera   Space: pause bot   +/-: speed   Esc: quit
+With a bot, M: scramble by hand, or go back to automatic scrambles   Enter: start the bot
 """
 
 import argparse
@@ -18,7 +20,7 @@ import pygame
 
 from game.rules import ACTIONS, ANTICLOCKWISE, CLOCKWISE, CubeGame
 from game.style import Turn
-from game.view import View
+from game.view import BOT_KEYS, KEYS, View
 
 GROUP_KEYS = {pygame.K_1: 0, pygame.K_2: 1, pygame.K_3: 2, pygame.K_KP1: 0, pygame.K_KP2: 1, pygame.K_KP3: 2}
 RING_KEYS = {pygame.K_q: 0, pygame.K_w: 1, pygame.K_e: 2}
@@ -49,10 +51,11 @@ def make_player(name, run=None):
 class Session:
     """Connects the input, the game and the view. At most one turn is in progress at a time."""
 
-    def __init__(self, game, view, choose=None, speed=5, scramble=25):
+    def __init__(self, game, view, choose=None, speed=5, scramble=25, manual=False):
         self.game, self.view, self.choose = game, view, choose
         self.speed, self.scramble_length = speed, scramble
         self.selected, self.hover, self.numbers, self.paused = 0, None, False, False
+        self.manual = manual     # with a bot: the player mixes the cube, then starts the bot
         self.clear()
 
     def clear(self):
@@ -64,6 +67,15 @@ class Session:
         self.scrambling = False
         self.over_for = 0.0
         self.gave_up = self.thinking = False
+        self.arranging = self.manual    # the player is mixing the cube, and the bot is waiting
+        self.starting = False           # Start was pressed, and takes effect after the current turn
+        if self.manual:
+            self.paused = False
+
+    @property
+    def human(self):
+        """The player may turn the cube."""
+        return self.choose is None or self.arranging
 
     @property
     def busy(self):
@@ -89,10 +101,26 @@ class Session:
         self.clear()
         self.game.reset()
 
+    def switch_manual(self):
+        """Change between scrambling by hand and automatic scrambles."""
+        if self.choose:
+            self.manual = not self.manual
+            self.reset()
+
+    def start(self):
+        """Hand the cube to the bot."""
+        if self.arranging and not self.scrambling:
+            self.starting = True
+
+    def button(self):
+        """The label of the button in the header, or None for no button."""
+        if self.choose is None or (self.manual and not self.arranging):
+            return None
+        return "Start" if self.arranging else "Scramble by hand"
+
     # Input
 
     def key(self, key):
-        human = self.choose is None
         if key == pygame.K_r:
             self.reset()
         elif key == pygame.K_n:
@@ -103,7 +131,11 @@ class Session:
             self.speed = min(30, self.speed + 1)
         elif key in (pygame.K_MINUS, pygame.K_KP_MINUS):
             self.speed = max(1, self.speed - 1)
-        elif not human:
+        elif key == pygame.K_m:
+            self.switch_manual()
+        elif key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+            self.start()
+        elif not self.human:
             if key == pygame.K_SPACE:
                 self.paused = not self.paused
         elif key in GROUP_KEYS:
@@ -118,9 +150,12 @@ class Session:
             self.undo()
 
     def press(self, point):
+        if self.button() and self.view.on_button(point):
+            self.start() if self.arranging else self.switch_manual()
+            return
         view, at = self.view.view_at(point), self.view.scaled(point)
         hit = view.pick(at) if view else None
-        if hit and self.choose is None and not self.busy:
+        if hit and self.human and not self.busy:
             self.drag = view.drag(hit, at)
             if hit[0] == "circle":
                 self.selected = hit[1]
@@ -160,7 +195,9 @@ class Session:
     def update(self, dt):
         if self.paused:
             return
-        if self.choose and not self.busy:
+        if self.starting and not self.busy:
+            self._hand_over()
+        if not self.human and not self.busy:
             self._play_bot(dt)
         if self.waiting and not self.turn and not self.drag:
             self.kind, circle, direction = self.waiting.popleft()
@@ -173,9 +210,17 @@ class Session:
             else:
                 self._finish()
 
+    def _hand_over(self):
+        self.starting = False
+        if not self.game.solved:
+            self.game.scramble([])      # the turns so far are the scramble, not moves
+            self.arranging = self.gave_up = False
+
     def _play_bot(self, dt):
         if not self.game.scrambled:
             self.scramble()
+        elif self.manual and (self.game.over or self.gave_up):
+            self.arranging = True       # the result stays up until the player turns something
         elif self.game.over or self.gave_up:
             self.over_for += dt
             if self.over_for > 1.6:
@@ -196,6 +241,10 @@ class Session:
         circle, quarters = self.turn.circle, self.target
         self.turn = self.target = None
         direction = CLOCKWISE if quarters > 0 else ANTICLOCKWISE
+        if self.arranging and quarters:
+            self.gave_up = False
+            if self.game.scrambled and self.kind == "turn":     # the first turn of a new scramble
+                self.game.scrambled, self.game.history = False, []
         if self.kind == "undo":
             self.game.undo()
         elif self.kind == "scramble":
@@ -216,11 +265,14 @@ class Session:
             return "Thinking..."
         if self.gave_up:
             return "Gave up on this one"
+        if self.arranging:
+            return "Turn the cube to scramble it" if self.game.solved else "Press Start when you're ready"
         return "" if self.game.scrambled or self.choose else "Press S to scramble"
 
     def draw(self):
-        hover = None if self.turn or self.drag or self.choose else self.hover
-        self.view.draw(self.game, self.turn, self.selected, hover, self.speed, self.status(), self.numbers)
+        hover = None if self.turn or self.drag or not self.human else self.hover
+        self.view.draw(self.game, self.turn, self.selected, hover, self.speed, self.status(), self.numbers,
+                       self.button())
 
 
 def main():
@@ -229,6 +281,7 @@ def main():
     parser.add_argument("--run", help="which trained network the ai player uses (default: the circle CNN)")
     parser.add_argument("--speed", type=float, help="turns per second")
     parser.add_argument("--scramble", type=int, default=25, help="how many turns a scramble has")
+    parser.add_argument("--manual", action="store_true", help="scramble the cube yourself, then start the bot")
     parser.add_argument("--seed", type=int, help="the same seed gives the same scrambles")
     parser.add_argument("--screenshot", help="save a picture of a scrambled cube part-way through a turn, then exit")
     args = parser.parse_args()
@@ -237,14 +290,18 @@ def main():
     if args.speed is not None and args.speed <= 0:
         parser.error("--speed must be above 0")
 
+    if args.manual and args.player == "human":
+        parser.error("--manual needs a bot to solve the cube, such as --player ai")
+
     if args.screenshot:
         os.environ["SDL_VIDEODRIVER"] = "dummy"
     pygame.init()
     human = args.player == "human"
     game = CubeGame(args.seed)
-    view = View({"human": "You", "ai": "AI", "undo": "Undo bot", "random": "Random turns"}[args.player])
+    view = View({"human": "You", "ai": "AI", "undo": "Undo bot", "random": "Random turns"}[args.player],
+                keys=KEYS if human else BOT_KEYS)
     session = Session(game, view, None if human else make_player(args.player, args.run),
-                      args.speed or (5 if human else 3), args.scramble)
+                      args.speed or (5 if human else 3), args.scramble, args.manual)
 
     if args.screenshot:
         game.scramble(game.scramble_turns(args.scramble))

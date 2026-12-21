@@ -203,3 +203,66 @@ def test_a_bot_that_gives_up_gets_a_new_cube(session):
         statuses.append(session.status())
     gave_up = statuses.index("Gave up on this one")
     assert "Scrambling" in statuses[gave_up:]
+
+
+def solve_with_bot(session):
+    for _ in range(60 * 60):
+        session.update(1 / 60)
+        if session.game.over and session.arranging:
+            return
+
+
+def test_scrambling_by_hand_then_starting_the_bot(session):
+    session.choose = make_player("undo")
+    press(session, pygame.K_m)
+    for _ in range(60 * 3):
+        session.update(1 / 60)
+    assert session.game.solved and not session.busy     # the bot waits
+    press(session, pygame.K_RETURN)
+    session.update(1 / 60)
+    assert session.arranging                            # nothing to solve yet
+
+    press(session, pygame.K_RIGHT)
+    press(session, pygame.K_w)
+    press(session, pygame.K_RIGHT)                      # a middle circle
+    press(session, pygame.K_RETURN)                     # Start waits for both turns
+    solve_with_bot(session)
+    assert session.game.over and session.game.moves == 2
+    assert session.status() == "Solved in 2 moves!"
+
+    drag(session, path_for(session.view.circles, 10, 0, 1))     # turning it begins a new scramble
+    assert session.game.moves == 1 and session.arranging
+    x, y = session.view.button.center
+    drag(session, [(x // SS, y // SS)])                 # click Start
+    solve_with_bot(session)
+    assert session.game.over and session.game.moves == 1
+
+
+def test_player_cannot_turn_while_the_bot_solves(session):
+    session.choose, session.manual = lambda game: "thinking", True
+    session.reset()
+    press(session, pygame.K_RIGHT)
+    finish(session)
+    press(session, pygame.K_RETURN)
+    session.update(1 / 60)
+    mixed = list(session.game.state)
+    press(session, pygame.K_RIGHT)
+    drag(session, path_for(session.view.circles, 10, 0, 1))
+    assert session.game.state == mixed and session.status() == "Thinking..."
+    press(session, pygame.K_SPACE)
+    press(session, pygame.K_r)
+    assert session.arranging and session.game.solved and not session.paused
+
+
+def test_a_hand_scramble_stays_when_the_bot_gives_up(session):
+    session.choose, session.manual = lambda game: None, True
+    session.reset()
+    press(session, pygame.K_RIGHT)
+    press(session, pygame.K_RETURN)
+    for _ in range(60 * 3):
+        session.update(1 / 60)
+    assert session.arranging and session.game.state == turned(0, 0)
+    assert session.status() == "Gave up on this one"
+    press(session, pygame.K_m)
+    session.update(1 / 60)
+    assert not session.manual and session.scrambling

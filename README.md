@@ -36,6 +36,7 @@ pip install -r requirements.txt
 ```
 python -m game.play                      play it yourself
 python -m game.play --player ai          watch the trained network solve a cube
+python -m game.play --player ai --manual scramble it yourself, then let the network solve it
 python -m game.play --player undo        watch a bot take the scramble back
 python -m rl.train --run full-circles --max-turns 10 --minutes 60               train the main network: one hour on short scrambles,
 python -m rl.train --run full-circles --resume --max-turns 26 --minutes 300      then four more on scrambles of up to 26 turns
@@ -49,6 +50,18 @@ python -m pytest                         run the tests
 ```
 
 `--player ai`, `rl.watch`, `rl.evaluate`, `rl.search` and `rl.look_inside` use the run called `full-circles`. Add `--run name` to use another one. The game's controls are in [game/README.md](game/README.md), and every training option is in [rl/README.md](rl/README.md).
+
+### Scramble it yourself
+
+```
+python -m game.play --player ai --manual
+```
+
+1. **Scramble:** turn the cube with the keys, or drag the circles or the 3D cube. Middle slices are fine too. `Z` takes a turn back, and `S` adds a random scramble.
+2. **Start:** click **Start** or press `Enter`. The network thinks for a few seconds, then solves the cube while you watch.
+3. **Go again:** turn the solved cube to begin a new scramble.
+
+In a normal `--player ai` window, press `M` or click **Scramble by hand** to switch to this mode. `M` also switches back to automatic scrambles.
 
 ## How the network learns
 
