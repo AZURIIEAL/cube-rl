@@ -82,7 +82,7 @@ In a normal `--player ai` window, press `M` or click **Scramble by hand** to swi
 
 ### In the browser
 
-[The web page](https://azuriieal.github.io/cube-rl/play.html) runs the main network on the visitor's own computer, with ONNX Runtime Web. It uses the graphics card if the browser allows it (WebGPU), and the processor otherwise. It times the network when it loads, then picks how many positions to keep open (250 to 2,000) so that a full scramble takes about 10 seconds. With fewer positions, solutions are a few turns longer. If it finds nothing, it tries again with twice as many, up to 2,000, which takes longer.
+[The web page](https://azuriieal.github.io/cube-rl/play.html) runs the main network on the visitor's own computer, with ONNX Runtime Web. It uses the graphics card if the browser allows it (WebGPU), and the processor otherwise. iPhones and iPads always use the processor, because a [Safari bug](https://bugs.webkit.org/show_bug.cgi?id=304810) closes the page when they use the graphics card. It times the network when it loads, then picks how many positions to keep open (250 to 2,000) so that a full scramble takes about 10 seconds. With fewer positions, solutions are a few turns longer. If it finds nothing, it tries again with twice as many, up to 2,000, which takes longer.
 
 After training a new main network, run `python -m rl.export_web` to update the page. To try the page on your own computer, run `python -m http.server -d docs` and open http://localhost:8000/play.html.
 
