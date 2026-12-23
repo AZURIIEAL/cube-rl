@@ -276,3 +276,7 @@ To redraw the diagrams, run `python docs/make_diagrams.py`. Add `--refresh` to c
 | Registry | `NETWORKS` in `network.py` | Networks are picked by name with `--net` |
 
 [game/README.md](game/README.md) covers the game's own design in more detail, and [rl/README.md](rl/README.md) covers training.
+
+## Licence
+
+[MIT](LICENSE)
